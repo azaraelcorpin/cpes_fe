@@ -57,7 +57,7 @@
                     no-caps
                     color="primary"
                     class="text-weight-bold text-underline"
-                    :to="{ name: 'evaluationDetails', params: { id: props.row._id }, query: { tab: 'summary' } }"
+                    :to="{ name: 'evaluationDetails', params: { id: props.row._id }, query: { tab: 'summary' },state: { security: props.row._id} }"
                   >
                     {{ props.row.course_code }}
                   </q-btn>
