@@ -225,7 +225,7 @@
               >
                 <q-tooltip>Open Detail Dashboard</q-tooltip>
               </q-btn>
-              <q-btn
+              <!-- <q-btn
                 v-if="canManageEvaluations"
                 flat
                 round
@@ -235,7 +235,7 @@
                 @click="openEditModal(props.row)"
               >
                 <q-tooltip>Modify Parameters</q-tooltip>
-              </q-btn>
+              </q-btn> -->
               <!-- q-btn for removing evaluation -->
               <q-btn
                 v-if="canManageEvaluations"
@@ -356,7 +356,7 @@
                   label="Details"
                   @click="navigateToDetails(evaluation._id)"
                 />
-                <q-btn
+                <!-- <q-btn
                   v-if="canManageEvaluations"
                   flat
                   round
@@ -366,7 +366,7 @@
                   @click="openEditModal(evaluation)"
                 >
                   <q-tooltip>Modify Parameters</q-tooltip>
-                </q-btn>
+                </q-btn> -->
                 <q-btn
                   v-if="canDeleteEvaluation(evaluation)"
                   flat

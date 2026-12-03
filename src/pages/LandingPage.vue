@@ -303,7 +303,7 @@ export default{
     transition: grid-template-columns .85s cubic-bezier(.34, 1.56, .64, 1);
   }
   .login-page.login-panel-hidden { grid-template-columns: minmax(0, 1fr) 0; }
-  .login-intro { position: relative; min-height: 100vh; background: url('../assets/bgt.png') center / cover no-repeat; overflow: hidden; cursor: default; }
+  .login-intro { position: relative; min-height: 100vh; background: url('../assets/bgt.webp') center / cover no-repeat; overflow: hidden; cursor: default; }
   .login-page.login-panel-hidden .login-intro { cursor: pointer; }
   .intro-shade { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(42, 4, 5, .86) 0%, rgba(92, 7, 10, .48) 46%, rgba(27, 25, 25, .12) 100%); }
   .panel-toggle { position: absolute; top: 24px; right: 24px; z-index: 3; color: white; background: rgba(42, 4, 5, .34); border: 1px solid rgba(255, 255, 255, .34); backdrop-filter: blur(8px); }
