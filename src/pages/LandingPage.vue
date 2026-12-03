@@ -18,7 +18,7 @@
       />
       <div class="intro-content">
         <div class="brand-lockup">
-          <img class="brand-mark" src="~assets/MSU_Gensan_logo.png" alt="MSU GenSan seal" />
+          <img class="brand-mark" src="~assets/MSU_Gensan_logo.webp" alt="MSU GenSan seal" />
           <div>
             <div class="brand-kicker">Mindanao State University</div>
             <div class="brand-campus">General Santos</div>

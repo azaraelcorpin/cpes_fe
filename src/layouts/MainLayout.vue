@@ -87,7 +87,7 @@
       <q-list padding>
           <q-item v-ripple >
             <q-avatar square>
-              <img src="~assets/MSU_Gensan_logo.png">
+              <img src="~assets/MSU_Gensan_logo.webp" alt="MSU GenSan seal" />
             </q-avatar>
               <q-item-section style="margin-left: 5px; color: white;">
                 <strong>MSU-GENSAN</strong>
