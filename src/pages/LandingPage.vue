@@ -74,8 +74,30 @@
         <p class="account-note"><q-icon name="lock" size="14px" /> Only @msugensan.edu.ph accounts are accepted</p>
 
         <q-expansion-item label="Developer access" icon="terminal" dense class="developer-access" v-if="showDeveloperAccess">
+          <div class="developer-fields">
+            <q-input
+              v-model="developerEmail"
+              dense
+              outlined
+              type="email"
+              label="Email"
+              autocomplete="email"
+            />
+            <q-input
+              v-model="developerRole"
+              dense
+              outlined
+              label="Role"
+            />
+            <q-btn
+              outline
+              dense
+              label="Sign in"
+              :disable="!developerEmail || !developerRole"
+              @click="test(developerEmail, developerRole)"
+            />
+          </div>
           <div class="developer-grid">
-
             <q-btn outline dense label="Student" @click="test('denierich.falalimpa@msugensan.edu.ph', 'student')" />
             <q-btn outline dense label="Coordinator" @click="test('elena.reyes@msugensan.edu.ph', 'faculty')" />
             <q-btn outline dense label="Member" @click="test('angela.gonzales@msugensan.edu.ph', 'faculty')" />
@@ -187,8 +209,8 @@ export default{
             loading.value=true;
 
             let SID = {};
-            SID.email = email;
-            SID.role = role;
+            SID.email = String(email || '').trim();
+            SID.role = String(role || '').trim();
             console.log(SID.email)
             if(!SID.email.includes('@msugensan.edu.ph'))
               {
@@ -245,6 +267,8 @@ export default{
               }
           };
           const role = ref('admin');
+          const developerEmail = ref('');
+          const developerRole = ref('');
 
     return{
         callback,
@@ -255,6 +279,8 @@ export default{
         showLoginPanel,
         showDeveloperAccess,
         role,
+        developerEmail,
+        developerRole,
     }
   },
   mounted(){
@@ -339,6 +365,8 @@ export default{
   .developer-access { border-top: 1px solid #e2ddd6; color: #7d7770; font: 12px Arial, sans-serif; }
   .developer-access :deep(.q-item) { padding: 14px 0; }
   .developer-access :deep(.q-item__section--avatar) { min-width: 28px; color: var(--maroon); }
+  .developer-fields { display: grid; grid-template-columns: 1fr 1fr auto; align-items: center; gap: 8px; padding: 0 0 10px 28px; }
+  .developer-fields .q-btn { height: 40px; color: var(--maroon); border-color: #cfc8bf; font-size: 11px; }
   .developer-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; padding: 0 0 14px 28px; }
   .developer-grid .q-btn { color: var(--maroon); border-color: #cfc8bf; font-size: 11px; }
   .panel-footer { margin-top: auto; color: #a19b92; text-align: center; font: 10px Arial, sans-serif; letter-spacing: .18em; text-transform: uppercase; }
@@ -360,6 +388,8 @@ export default{
     .login-panel.login-panel-hidden { max-height: 0; min-height: 0; padding-top: 0; padding-bottom: 0; }
     .mobile-brand { display: block; margin-bottom: 38px; }
     .panel-heading { margin-bottom: 30px; }
+    .developer-fields { grid-template-columns: 1fr; padding-left: 0; }
+    .developer-grid { padding-left: 0; }
     .panel-footer { margin-top: 30px; }
   }
 </style>
